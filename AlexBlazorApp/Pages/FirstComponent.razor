@@ -1,0 +1,22 @@
+﻿@page "/First"
+<PageTitle>My First Component</PageTitle>
+
+<h3>FirstComponent</h3>
+<h4>Welcome</h4>
+<h5>@Message</h5>
+
+<input type="button" class="btn btn-success" @onclick='()=>Show("asd")' value="Change MEssage"/>
+<br />
+<hr />
+<h3>One Way Binding (from C# To HTML)</h3>
+<input type="text" class="form form-control" value="@Message"/>
+<br />
+<h3>Two Way Binging C#:html </h3>
+<input type="text" class="form form-control" @bind-value="@Message" />
+<input type="text" class="form form-control" @bind="@Message" />
+<br />
+<h3>Two Way Binging C#:html With Update </h3>
+<input type="text" class="form form-control" @bind-value="@Message" @bind-value:event="oninput" />
+<input type="text" class="form form-control" @bind="@Message" @bind:event="oninput" />
+
+
