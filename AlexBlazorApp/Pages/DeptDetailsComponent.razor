@@ -1,0 +1,13 @@
+﻿@page "/Dept/{id:int}/{name?}"
+<PageTitle>Dept Details</PageTitle>
+<h3>DeptDetailsComponent</h3>
+
+<h1>@id</h1>
+
+
+@code {
+    [Parameter]
+    public int id { get; set; } 
+    [Parameter]
+    public string? name { get; set; } 
+}

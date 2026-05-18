@@ -1,0 +1,16 @@
+﻿@page "/Emps/{id:int}"
+
+<PageTitle>Employee Details</PageTitle>
+<h3>EmpDetailsComponent</h3>
+
+@if (EmpObj != null)
+{
+    <h1>@EmpObj.Name</h1>
+    <h2>@EmpObj.Salary</h2>
+    <h3>@EmpObj.DepartmentId</h3>
+}
+else
+{
+    <h1>Not Found or invaliad id</h1>
+}
+<a href="/Emps">Back To List</a>

@@ -1,0 +1,12 @@
+﻿<div style="border:10px solid red;margin:10px">
+    <h3>Child</h3>
+    <h3>@EmpAge</h3>
+    <h4>@Msg</h4>
+</div>
+@code {
+    [CascadingParameter(Name ="Age")]//get info from parent at any level
+    public int EmpAge { get; set; }
+
+    [CascadingParameter(Name = "Message")]//get info from parent at any level
+    public string Msg { get; set; }
+}

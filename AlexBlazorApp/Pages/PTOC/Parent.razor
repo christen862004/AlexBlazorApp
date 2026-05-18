@@ -1,0 +1,10 @@
+﻿@page "/p1"
+<h3>Parent</h3>
+<Child Message="@LocalMsg"></Child>
+
+<Child Message="ITI" xyz="10"></Child>
+
+<input type="text" class="form form-control" @bind-value="LocalMsg" />
+@code {
+    public string LocalMsg { get; set; }
+}

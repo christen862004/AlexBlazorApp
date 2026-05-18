@@ -1,0 +1,33 @@
+﻿@page "/Emps/edit/{id:int}"
+<PageTitle>Edit Employee</PageTitle>
+<h3>EmpEditComponent</h3>
+@if (EmpObj != null)
+{
+    <EditForm Model="EmpObj" OnSubmit="Save">
+        <div>
+            <label>Name</label>
+            <InputText class="form form-control" @bind-Value="EmpObj.Name"></InputText>
+        </div>
+        <div>
+            <label>Salary</label>
+            <InputNumber class="form form-control" @bind-Value="EmpObj.Salary"></InputNumber>
+        </div>
+        <div>
+            <label>Department</label>
+            @* <InputNumber class="form form-control" @bind-Value="EmpObj.DepartmentId"></InputNumber> *@
+            <InputSelect class="form form-control" @bind-Value="EmpObj.DepartmentId">
+                @foreach (var deptItem in DeptList)
+                {
+                    <option value="@deptItem.Id">@deptItem.Name</option>
+                }
+            </InputSelect>
+        </div>
+        <input type="submit" value="Save" class="btn btn-success" />
+        <br />
+    </EditForm>
+    <h4>@EmpObj</h4>
+}
+else
+{
+    <h1>Not Found or Wait ...:)</h1>
+}

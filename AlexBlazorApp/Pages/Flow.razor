@@ -1,0 +1,47 @@
+﻿@page "/flow/{id:int}"
+@using AlexBlazorApp.Models
+<h3>Flow</h3>
+@if (dept == null)
+{
+    <h1>Not Found</h1>
+}
+else
+{
+    @dept.Name
+}
+@code {
+    [Parameter]
+    public int id { get; set; }
+    public List<Department> Depts { get; set; }
+    Department dept;
+
+    public Flow()
+    {
+        Depts = new List<Department>()
+        {
+            new Department(){Id=1,Name="sd"}
+        };
+        Console.WriteLine($"1) Constructor id= {id}");
+    }
+    protected override void OnParametersSet()
+    {
+        Console.WriteLine($"4) OnParametersSet {id}");
+
+        base.OnParametersSet();
+    }
+    // public override Task SetParametersAsync(ParameterView parameters)
+    // {
+    //     Console.WriteLine($"2) SetParametersAsync {id}");
+    //     return base.SetParametersAsync(parameters);
+    // }
+    protected override void OnInitialized()
+    {
+        dept = Depts.FirstOrDefault(d => d.Id == id);
+
+        //logic based on parmeter (load)       
+        Console.WriteLine($"3) OnInitialized {id}");
+
+        base.OnInitialized();
+    }
+   
+}
