@@ -3,14 +3,19 @@
 <h3>EmpEditComponent</h3>
 @if (EmpObj != null)
 {
-    <EditForm Model="EmpObj" OnSubmit="Save">
+    <EditForm Model="EmpObj" OnValidSubmit="Save" OnInvalidSubmit="NotSave">
+        <!--Jquery links-->
+        <DataAnnotationsValidator></DataAnnotationsValidator>
+        <ValidationSummary></ValidationSummary>
         <div>
             <label>Name</label>
             <InputText class="form form-control" @bind-Value="EmpObj.Name"></InputText>
+            <ValidationMessage For="()=>EmpObj.Name"></ValidationMessage>
         </div>
         <div>
             <label>Salary</label>
             <InputNumber class="form form-control" @bind-Value="EmpObj.Salary"></InputNumber>
+            <ValidationMessage For="()=>EmpObj.Salary"></ValidationMessage>
         </div>
         <div>
             <label>Department</label>
@@ -21,6 +26,7 @@
                     <option value="@deptItem.Id">@deptItem.Name</option>
                 }
             </InputSelect>
+            <ValidationMessage For="()=>EmpObj.DepartmentId"></ValidationMessage>
         </div>
         <input type="submit" value="Save" class="btn btn-success" />
         <br />

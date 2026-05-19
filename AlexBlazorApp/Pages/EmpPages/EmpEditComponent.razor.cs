@@ -32,5 +32,9 @@ namespace AlexBlazorApp.Pages.EmpPages
             //call web api service put 
             NavManager.NavigateTo("/Emps");
         }
+        public void NotSave()
+        {
+            Console.WriteLine("Invalid Submit");
+        }
     }
 }
